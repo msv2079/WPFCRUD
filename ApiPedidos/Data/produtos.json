@@ -1,0 +1,14 @@
+[
+  {
+    "Id": 1,
+    "Nome": "Produto 1",
+    "Codigo": "1",
+    "Valor": 5.0
+  },
+  {
+    "Id": 2,
+    "Nome": "Produto 2",
+    "Codigo": "8080",
+    "Valor": 7.50
+  }
+]

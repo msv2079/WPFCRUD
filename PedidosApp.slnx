@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="ApiPedidos.Tests/ApiPedidos.Tests.csproj" />
+  <Project Path="ApiPedidos/ApiPedidos.csproj" />
+  <Project Path="PedidosApp.Shared/PedidosApp.Shared.csproj" Id="2d0258e8-7b28-4302-bbc2-650e2160c10b" />
+  <Project Path="WpfPedidos/WpfPedidos.csproj" />
+</Solution>

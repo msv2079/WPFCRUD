@@ -1,0 +1,220 @@
+﻿<Window x:Class="WpfPedidos.Views.PessoasWindow"
+		xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:conv="clr-namespace:WpfPedidos.Converters"
+		Title="Cadastro de Pessoas"
+		Height="600"
+		Width="900"
+		WindowStartupLocation="CenterScreen"
+		Background="#F2F2F2">
+
+    <Window.Resources>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+    </Window.Resources>
+
+    <Grid Margin="15">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Cadastro de Pessoas"
+					FontSize="24"
+					FontWeight="SemiBold"
+					Margin="0 0 0 10"/>
+
+        <Border Grid.Row="1"
+				Background="White"
+				Padding="15"
+				Margin="0 0 0 15"
+				CornerRadius="10">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.15"/>
+            </Border.Effect>
+
+            <StackPanel Orientation="Horizontal">
+
+                <StackPanel Margin="0 0 20 0">
+                    <TextBlock Text="Nome"/>
+                    <TextBox Width="200"
+							 Height="30"
+							 Text="{Binding FiltroNome}"
+							 Background="#fafafa"
+							 BorderBrush="#CCCCCC"
+							 Padding="5"/>
+                </StackPanel>
+
+                <StackPanel Margin="0 0 20 0">
+                    <TextBlock Text="CPF"/>
+                    <TextBox Width="150"
+							 Height="30"
+							 Text="{Binding FiltroCpf}"
+							 Background="#fafafa"
+							 BorderBrush="#CCCCCC"
+							 Padding="5"/>
+                </StackPanel>
+
+                <Button Content="Pesquisar"
+						Width="120"
+						Height="32"
+						Command="{Binding PesquisarCommand}"
+						Background="#4CAF50"
+						BorderBrush="#4CAF50"
+						Foreground="White"
+						Margin="10 0 0 0"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2"
+				Background="White"
+				Padding="10"
+				CornerRadius="10">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.15"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <DataGrid ItemsSource="{Binding Pessoas}"
+						  SelectedItem="{Binding PessoaSelecionada}"
+						  AutoGenerateColumns="False"
+						  CanUserAddRows="False"
+						  HeadersVisibility="Column"
+						  RowHeight="30"
+						  Background="#FAFAFA"
+						  BorderBrush="#DDDDDD"
+						  AlternatingRowBackground="#F2F2F2">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="60"/>
+                        <DataGridTextColumn Header="Nome" Binding="{Binding Nome}" Width="*"/>
+                        <DataGridTextColumn Header="CPF" Binding="{Binding CPF}" Width="150"/>
+                        <DataGridTextColumn Header="Endereço" Binding="{Binding Endereco}" Width="*"/>
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+                <StackPanel Orientation="Horizontal"
+							HorizontalAlignment="Right"
+							Margin="0 10 0 0"
+							Grid.Row="1">
+
+                    <Button Content="Incluir"
+							Width="100"
+							Height="32"
+							Command="{Binding IncluirCommand}"
+							Background="#2196F3"
+							BorderBrush="#2196F3"
+							Foreground="White"
+							Margin="5"/>
+
+                    <Button Content="Editar"
+							Width="100"
+							Height="32"
+							Command="{Binding EditarCommand}"
+							Background="#FFC107"
+							BorderBrush="#FFC107"
+							Foreground="Black"
+							Margin="5"/>
+
+                    <Button Content="Excluir"
+							Width="100"
+							Height="32"
+							Command="{Binding ExcluirCommand}"
+							Background="#F44336"
+							BorderBrush="#F44336"
+							Foreground="White"
+							Margin="5"/>
+
+                    <Button Content="Incluir Pedido"
+							Width="140"
+							Height="32"
+							Command="{Binding IncluirPedidoCommand}"
+							Background="#9C27B0"
+							BorderBrush="#9C27B0"
+							Foreground="White"
+							Margin="5"/>
+                </StackPanel>
+
+            </Grid>
+
+        </Border>
+
+        <Border Grid.RowSpan="4"
+		Width="300"
+		HorizontalAlignment="Right"
+		Background="White"
+		Padding="20"
+		Visibility="{Binding Editando, Converter={StaticResource BoolToVisibilityConverter}}"
+		CornerRadius="10"
+		Margin="0 0 10 10">
+
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="15" ShadowDepth="3" Opacity="0.25"/>
+            </Border.Effect>
+
+            <StackPanel>
+
+                <TextBlock Text="Edição de Pessoa"
+				   FontSize="18"
+				   FontWeight="SemiBold"
+				   Margin="0 0 0 15"/>
+
+                <TextBlock Text="Nome" Margin="0 0 0 3"/>
+                <TextBox Text="{Binding Nome}"
+				 Height="30"
+				 Background="#fafafa"
+				 BorderBrush="#CCCCCC"
+				 Margin="0 0 10 0"
+				 Padding="5"/>
+
+                <TextBlock Text="CPF" Margin="0 0 0 3"/>
+                <TextBox Text="{Binding Cpf}"
+				 Height="30"
+				 Background="#fafafa"
+				 BorderBrush="#CCCCCC"
+				 Margin="0 0 10 0"
+				 Padding="5"/>
+
+                <TextBlock Text="Endereço" Margin="0 0 0 3"/>
+                <TextBox Text="{Binding Endereco}"
+				 Height="30"
+				 Background="#fafafa"
+				 BorderBrush="#CCCCCC"
+				 Margin="0 0 20 0"
+				 Padding="5"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+
+                    <Button Content="Salvar"
+					Command="{Binding SalvarCommand}"
+					Width="90"
+					Height="32"
+					Background="#4CAF50"
+					Foreground="White"
+					BorderBrush="#4CAF50"
+					Margin="5"/>
+
+                    <Button Content="Cancelar"
+					Command="{Binding CancelarCommand}"
+					Width="90"
+					Height="32"
+					Background="#F44336"
+					Foreground="White"
+					BorderBrush="#F44336"
+					Margin="5"/>
+
+                </StackPanel>
+
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
+</Window>

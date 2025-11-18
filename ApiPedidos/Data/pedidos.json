@@ -1,0 +1,88 @@
+[
+  {
+    "Id": 1,
+    "PessoaId": 2,
+    "Itens": [
+      {
+        "ProdutoId": 1,
+        "Quantidade": 50
+      },
+      {
+        "ProdutoId": 2,
+        "Quantidade": 100
+      }
+    ],
+    "ValorTotal": 950.0,
+    "DataVenda": "2025-11-17T11:06:52.6181966-03:00",
+    "FormaPagamento": "Dinheiro",
+    "Status": "Pago"
+  },
+  {
+    "Id": 2,
+    "PessoaId": 1,
+    "Itens": [
+      {
+        "ProdutoId": 1,
+        "Quantidade": 500
+      },
+      {
+        "ProdutoId": 2,
+        "Quantidade": 1000
+      }
+    ],
+    "ValorTotal": 9500.0,
+    "DataVenda": "2025-11-17T11:07:14.1830673-03:00",
+    "FormaPagamento": "Dinheiro",
+    "Status": "Pago"
+  },
+  {
+    "Id": 3,
+    "PessoaId": 2,
+    "Itens": [
+      {
+        "ProdutoId": 1,
+        "Quantidade": 666
+      },
+      {
+        "ProdutoId": 2,
+        "Quantidade": 1
+      },
+      {
+        "ProdutoId": 1,
+        "Quantidade": 300
+      }
+    ],
+    "ValorTotal": 4837.50,
+    "DataVenda": "2025-11-17T17:24:28.0262842-03:00",
+    "FormaPagamento": "Dinheiro",
+    "Status": "Pago"
+  },
+  {
+    "Id": 4,
+    "PessoaId": 2,
+    "Itens": [
+      {
+        "ProdutoId": 1,
+        "Quantidade": 500
+      }
+    ],
+    "ValorTotal": 2500.0,
+    "DataVenda": "2025-11-17T18:31:03.7803278-03:00",
+    "FormaPagamento": "Dinheiro",
+    "Status": "Enviado"
+  },
+  {
+    "Id": 5,
+    "PessoaId": 2,
+    "Itens": [
+      {
+        "ProdutoId": 2,
+        "Quantidade": 10
+      }
+    ],
+    "ValorTotal": 75.00,
+    "DataVenda": "2025-11-17T18:55:13.9938932-03:00",
+    "FormaPagamento": "Dinheiro",
+    "Status": "Pendente"
+  }
+]

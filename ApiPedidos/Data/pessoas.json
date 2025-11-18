@@ -1,0 +1,14 @@
+[
+  {
+    "Id": 1,
+    "Nome": "Marina Vit\u00F3ria Ana da Paz",
+    "CPF": "19001731155",
+    "Endereco": "Avenida Joaquim Socreppa, 470"
+  },
+  {
+    "Id": 2,
+    "Nome": "Miguel Marcos Lopes",
+    "CPF": "59635426852",
+    "Endereco": "Avenida D\u00E9cima do Arax\u00E1, 3845"
+  }
+]
